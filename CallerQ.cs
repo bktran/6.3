@@ -57,7 +57,7 @@ namespace _6._3
             size++;
         }
 
-        public Caller DequeueCaller()
+        public Caller? DequeueCaller()
         { 
 
             if (IsEmpty())
@@ -79,6 +79,7 @@ namespace _6._3
         public void DisplayCallerQ()
         {
             Node temp = head;
+            int position = 1;
             if (IsEmpty())
             {
                 Console.WriteLine("Empty Q");
@@ -86,9 +87,11 @@ namespace _6._3
             }
             while (temp != null)
             {
+                Console.WriteLine($"Position in line : {position}");
                 Console.WriteLine($"Name: {temp.data.Name}");
                 Console.WriteLine($"Phone: {temp.data.Phone}");
                 Console.WriteLine();
+                position++;
                 temp = temp.next;
             }
         }
